@@ -61,7 +61,18 @@
       </li>
     </ol>
   </section>
-  <footer>© 2026 Yongxuan Wu</footer>
+  <footer>© 2026 Yongxuan Wu <details hidden id="visit-notice"><summary>Visitor privacy</summary>For private traffic analytics, this site uses Cloudflare to store your IP address, approximate location, visit time and referring domain for 30 days. No visitor data is displayed publicly. Global Privacy Control and Do Not Track are respected.</details></footer>
+<script>
+(() => {
+  const endpoint = "YOUR_WORKER_ORIGIN";
+  if (!endpoint.startsWith("https://")) return;
+  document.getElementById("visit-notice").hidden = false;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  const url = new URL("/visit", endpoint);
+  if (document.referrer) url.searchParams.set("ref", new URL(document.referrer).origin);
+  fetch(url, {method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "origin", keepalive: true}).catch(() => {});
+})();
+</script>
 </main>
 </body>
 </html>
