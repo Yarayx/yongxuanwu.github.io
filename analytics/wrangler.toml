@@ -1,0 +1,18 @@
+name = "yw-private-visits"
+main = "worker.js"
+compatibility_date = "2025-08-01"
+workers_dev = true
+[vars]
+SITE = "https://yarayx.github.io"
+[[durable_objects.bindings]]
+name = "LOG"
+class_name = "Visits"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Visits"]
+[triggers]
+crons = ["5 * * * *"]
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
